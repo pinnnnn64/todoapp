@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Test API</title>
+</head>
+<body>
+  <button onclick="register()">Register</button>
+  <button onclick="login()">Login</button>
+  <button onclick="addTodo()">Add Todo</button>
+
+  <script>
+    async function register() {
+      const res = await fetch('http://localhost:5000/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'alvin', email: 'alvin@example.com', password: '123456' })
+      });
+      console.log(await res.json());
+    }
+
+    async function login() {
+      const res = await fetch('http://localhost:5000/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: 'alvin@example.com', password: '123456' })
+      });
+      const data = await res.json();
+      localStorage.setItem('token', data.token);
+      console.log('Logged in:', data);
+    }
+
+    async function addTodo() {
+      const token = localStorage.getItem('token');
+      const res = await fetch('http://localhost:5000/api/todos', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({ text: 'Belajar Node.js' })
+      });
+      console.log(await res.json());
+    }
+  </script>
+</body>
+</html>
